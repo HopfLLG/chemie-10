@@ -60,14 +60,145 @@ select{font-size:1rem;padding:3px;border-radius:6px}
 .chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
 .chk input{transform:scale(1.3)}
 table{border-collapse:collapse}td,th{border:1px solid #999;padding:6px 10px}
+/* ===== Peer-Review: Gruppen bewerten sich gegenseitig ===== */
+[hidden]{display:none!important}
+#review .box>h2{margin-bottom:8px}
+#review small{color:#566}
+.pr-no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:1rem;margin-right:6px}
+.pr-status{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#e8eef6;border-radius:10px;padding:8px 12px;font-size:.92rem}
+.pr-status.demo{background:#fff8dc}
+.pr-status button{margin-left:auto}
+.pr-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#8a97a6;margin-right:6px}
+.pr-dot.on{background:var(--green)}.pr-dot.off{background:var(--red)}.pr-dot.demo{background:#d39a2a}
+button.l{background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:700}
+#review button:disabled{opacity:.5;cursor:default}
+#review button:focus-visible,#review input:focus-visible,#review select:focus-visible,#review textarea:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.pr-crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.pr-crit div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.pr-crit b,.pr-crit small{display:block}
+.pr-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.pr-form label{display:grid;gap:4px;font-weight:700;font-size:.92rem;max-width:100%}
+#review input[type=text],#review input[type=password],#review select,#review textarea{font:inherit;font-weight:400;font-size:1rem;padding:8px 10px;border:2px solid #b7c6d8;border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+.pr-msg{min-height:1.5em;margin:8px 0 0;font-weight:700}
+.pr-msg.ok,.pr-st.ok{color:var(--green)}.pr-msg.err,.pr-st.err{color:var(--red)}
+.pr-st{font-weight:700}.pr-st.todo{color:#8a5200}
+.pr-names{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.pr-names .tag{overflow-wrap:anywhere}
+.pr-me{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px;font-weight:700}
+.pr-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pr-pick p{flex-basis:100%;margin:0}
+.pr-pick button{border:2px solid #b7c6d8;background:#fff;color:var(--ink);border-radius:12px;padding:9px 14px;font-size:1rem;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.pr-pick button.done{background:#f3fbf5;border-color:var(--green)}
+.pr-pick button[aria-pressed=true]{border-color:var(--blue);background:#e6f0fb}
+.pr-card{border:2px solid #b7c6d8;border-radius:14px;overflow:hidden}
+.pr-card.saved{border-color:var(--green)}
+.pr-card header{background:#e8eef6;color:var(--ink);padding:12px 16px;flex-wrap:nowrap}
+.pr-card.saved header{background:#e3f4e8}
+.pr-card header .ic{font-size:2rem;line-height:1}
+.pr-card header div{flex:1;min-width:0;overflow-wrap:anywhere}
+.pr-card header b{display:block;font-size:1.15rem}
+.pr-sum{font-size:1.3rem;font-weight:700;white-space:nowrap}
+.pr-in{padding:4px 16px 16px}
+.pr-ctrl{margin:10px 0 2px}
+.pr-ctrl summary,.pr-how summary,.pr-teach summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.pr-ctrl .hint p{margin:4px 0}
+.pr-row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid #d9e2ee}
+.pr-row small{display:block}
+.pr-pts{display:flex;gap:6px}
+.pr-pts button{width:44px;height:44px;border:2px solid #b7c6d8;border-radius:50%;background:#fff;color:#7b8794;font-size:1.25rem;line-height:1;cursor:pointer;padding:0}
+.pr-pts button.on{background:#ffd54f;border-color:#a97800;color:#5c3d00}
+.pr-word{grid-column:2;text-align:center;font-size:.85rem;font-weight:700;min-height:1.4em}
+.pr-foot{margin-top:12px}.pr-foot .row{margin-top:10px}
+.pr-foot label{display:grid;gap:4px;font-weight:700}
+.pr-foot label small{font-weight:400}
+.pr-foot textarea{width:100%;resize:vertical}
+.pr-cc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.pr-cc button{border:1px solid #b7c6d8;background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font-size:.88rem;cursor:pointer}
+.pr-pod{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;max-width:600px;margin:10px auto 18px;text-align:center}
+.pr-pod div{display:grid;gap:4px;justify-items:center;min-width:0}
+.pr-pod b{overflow-wrap:anywhere;max-width:100%}
+.pr-pod .m{font-size:2.2rem;line-height:1}
+.pr-pod i{display:block;width:100%;border-radius:8px 8px 0 0}
+.pr-pod .r1 i{height:110px;background:#ffd54f}.pr-pod .r2 i{height:76px;background:#b7c6d8}.pr-pod .r3 i{height:50px;background:#e0b48c}
+.pr-tw{overflow-x:auto}
+.pr-tw table{width:100%;font-size:.92rem;font-variant-numeric:tabular-nums;background:#fff}
+.pr-tw th,.pr-tw td{border-color:#c9d3e0;text-align:center;padding:6px 8px}
+.pr-tw th{background:#e8eef6}
+.pr-tw .n{text-align:left;min-width:130px;overflow-wrap:anywhere}
+.pr-tw tr.win td{background:#fff8dc}
+.pr-tw .x{border:1px solid #b7c6d8;background:#fff;color:var(--red);border-radius:6px;padding:4px 9px;cursor:pointer}
+.pr-prz,.pr-fb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.pr-prz div{background:#fff8dc;border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.pr-prz b{display:block}
+.pr-fb>div{background:var(--bg);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.pr-fb>div.me{background:#e3f4e8;border:2px solid var(--green)}
+.pr-fb p{background:#fff;border-radius:8px;margin:6px 0 0;padding:6px 10px}
+.pr-fb p.off span{opacity:.55;text-decoration:line-through}
+.pr-fb p button{display:block;margin-top:4px;font-size:.85rem;padding:3px 9px}
+.pr-teach h3{margin:20px 0 8px;font-size:1.05rem}
+.pr-show{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;overflow:hidden;background:#12365f;color:#fff;text-align:center}
+.pr-show .stage{position:relative;z-index:2;width:min(1000px,100%);display:grid;gap:16px;justify-items:center}
+.pr-show p{margin:0}
+.pr-show h2{margin:0;font-size:clamp(2rem,6vw,4rem);line-height:1.1}
+.pr-show .k{color:#ffd54f;font-weight:700;font-size:clamp(1.1rem,2.4vw,1.6rem)}
+.pr-show .medal{font-size:clamp(4rem,12vw,8rem);line-height:1}
+.pr-show .who{font-weight:700;font-size:clamp(2.2rem,7vw,5rem);line-height:1.1;overflow-wrap:anywhere;max-width:100%}
+.pr-show .pts{font-size:clamp(1.1rem,2.6vw,1.7rem)}
+.pr-show .pr-pod{max-width:none;width:100%;font-size:clamp(1rem,2.4vw,1.5rem)}
+.pr-show .pr-pod .r1 i{height:28vh}.pr-show .pr-pod .r2 i{height:19vh}.pr-show .pr-pod .r3 i{height:12vh}
+.pr-show .pr-prz{width:100%;color:var(--ink);font-size:1.15rem}
+.pr-show .ctl{position:absolute;right:18px;bottom:18px;z-index:3;display:flex;gap:10px}
+.pr-show .pop{animation:prpop .5s cubic-bezier(.2,1,.3,1) both}
+@keyframes prpop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.pr-conf{position:absolute;top:-20px;width:10px;height:16px;z-index:1;animation:prfall linear forwards}
+@keyframes prfall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:600px){.pr-row{grid-template-columns:1fr}.pr-word{grid-column:1;text-align:left}.pr-status button{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.pr-show .pop{animation:none}}
 </style>
 </head>
 <body>
 <header>
   <h1>⚗️ Choice Board: Das Säure-Base-Prinzip modellieren</h1>
   <button type="button" data-a="home">🏠 Startseite</button>
+  <button type="button" data-a="review">⭐ Peer-Review</button>
 </header>
 <main id="app">Lädt …</main>
+<main id="review" hidden>
+  <div class="box">
+    <button type="button" class="p" data-a="home">← zurück zu den Karten</button>
+    <h2>⭐ Peer-Review: Bewertet eure Modelle gegenseitig</h2>
+    <p>Geht von Tisch zu Tisch und schaut euch die Modelle der anderen Gruppen an. Für jedes Modell vergibst du <b>Sterne</b> in vier Kriterien und schreibst ein <b>kurzes Feedback</b>: ein Lob und einen Tipp. Die eigene Gruppe bewertest du nicht.</p>
+    <div class="pr-status" id="prStatus" aria-live="polite"></div>
+    <div class="pr-crit" id="prCrit"></div>
+    <details class="pr-how"><summary>So wird gerechnet</summary><ul id="prHow"></ul></details>
+    <p><small>🔒 Gespeichert werden nur Gruppenname, Methode, Reaktion, Sterne, Feedback und eine zufällige Geräte-Kennung. Nehmt einen Fantasienamen und schreibt keine echten Namen hinein.</small></p>
+  </div>
+  <section class="box" aria-labelledby="prH1">
+    <h2 id="prH1"><span class="pr-no">1</span>Modell anmelden</h2>
+    <p>Eine Person pro Gruppe genügt. Wer allein arbeitet, meldet sich auch als Gruppe an.</p>
+    <div class="pr-form">
+      <label>Gruppenname<input type="text" id="prName" maxlength="40" autocomplete="off" placeholder="z. B. Die Protonen"></label>
+      <label>Methode<select id="prMeth"></select></label>
+      <label>Reaktion<select id="prReac"></select></label>
+      <button type="button" class="p" id="prReg">Modell anmelden</button>
+    </div>
+    <p class="pr-msg" id="prRegMsg" aria-live="polite"></p>
+    <div class="pr-names" id="prNames"></div>
+  </section>
+  <section class="box" aria-labelledby="prH2">
+    <h2 id="prH2"><span class="pr-no">2</span>Andere Gruppen bewerten</h2>
+    <div class="pr-me"><label for="prMine" id="prMineL">Ich bin in der Gruppe</label><select id="prMine"></select><span id="prProg" aria-live="polite"></span></div>
+    <p class="hint" id="prTNote" hidden>👩‍🏫 Du bewertest als <b>Lehrkraft</b>. Deine Sterne zählen <b id="prW">×2</b>. Du kannst alle Gruppen bewerten.</p>
+    <div class="pr-pick" id="prPick"></div>
+    <div id="prCard"></div>
+  </section>
+  <section class="box" aria-labelledby="prH3">
+    <h2 id="prH3"><span class="pr-no">3</span>Ergebnis und Feedback</h2>
+    <div id="prRes"></div>
+  </section>
+  <details class="box pr-teach" id="prTeach"><summary>🔒 Bereich für die Lehrkraft</summary><div id="prT"></div></details>
+  <div class="pr-show" id="prShow" hidden role="dialog" aria-modal="true" aria-label="Preisverleihung"></div>
+</main>
 
 <script>
 "use strict";
@@ -367,6 +498,7 @@ function startPage(){
  M.forEach(function(m){h+='<button type="button" class="mc" data-a="method" data-m="'+m.id+'"><span class="ic">'+m.ic+'</span><b>'+m.nm+'</b>'+m.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'<p>'+m.desc+'</p></button>';});
  h+='</div></div>';
  h+='<div class="box"><h2>🧪 Kurz-Check zu deiner Reaktion</h2><p><b>'+r.eq+'</b></p>'+analyse(r)+'</div>';
+ h+='<div class="box"><h2>③ Bewertet euch gegenseitig</h2><p>Ist euer Modell fertig? Dann meldet es an und gebt den anderen Gruppen Sterne und Feedback.</p>'+btn('g','data-a="review"','⭐ Zum Peer-Review')+'</div>';
  return h;
 }
 
@@ -387,6 +519,7 @@ function methodPage(){
  h+='<div class="box"><h2>📖 Beispiellösung</h2>';
  if(st.ex){h+='<div class="box ex"><p><b>Beispiel für „'+r.nm+'“</b> (Methode '+m.nm+'):</p>'+exampleHtml(m,r)+'</div>'+btn('p','data-a="ex" data-on="0"','Beispiellösung verstecken');}
  else{h+='<div class="warn">Versuche zuerst selbst, die Stationen zu lösen und nutze die Tipps. Die Lösung hilft dir nur zum Vergleichen.</div><p>'+btn('g','data-a="ex" data-on="1"','Beispiellösung anzeigen')+'</p>';}
+ h+='</div><div class="box"><h2>⭐ Fertig? Ab ins Peer-Review!</h2><p>Meldet euer Modell an. Danach bewertet ihr die Modelle der anderen Gruppen und bekommt selbst Feedback.</p>'+btn('g','data-a="review"','⭐ Zum Peer-Review');
  return h+'</div>';
 }
 
@@ -434,7 +567,9 @@ function bonusBox(r){
 }
 
 function render(keep){
- var y=window.scrollY||0,app=document.getElementById('app');
+ var y=window.scrollY||0,app=document.getElementById('app'),rev=st.view==='review';
+ app.hidden=rev;document.getElementById('review').hidden=!rev;
+ if(rev){window.scrollTo(0,0);return;}
  try{app.innerHTML=(st.view==='start')?startPage():methodPage();}
  catch(e){app.innerHTML='<div class="warn"><b>Fehler:</b> '+e.message+'</div>';}
  if(keep)window.scrollTo(0,y);else window.scrollTo(0,0);
@@ -447,6 +582,7 @@ document.addEventListener('click',function(e){
  if(!t)return;
  var a=t.getAttribute('data-a');
  if(a==='home'){st.view='start';st.ex=false;render();}
+ else if(a==='review'){var pm=st.view==='m'?st.m:null;st.view='review';render();window.openReview(pm,st.r);}
  else if(a==='method'){st.view='m';st.m=t.getAttribute('data-m');st.ex=false;render();}
  else if(a==='react'){st.r=parseInt(t.getAttribute('data-i'),10);st.done={};st.hints={};st.chk={};st.q={};render(true);}
  else if(a==='hint'){var k=t.getAttribute('data-k'),mx=parseInt(t.getAttribute('data-max'),10);st.hints[k]=Math.min((st.hints[k]||0)+1,mx);render(true);}
@@ -463,6 +599,449 @@ document.addEventListener('change',function(e){
  else if(t.hasAttribute('data-ck')){st.chk[t.getAttribute('data-ck')]=t.checked;render(true);}
 });
 render();
+</script>
+<script>
+/* ===== Peer-Review: Gruppen bewerten sich gegenseitig (wie „Les étoiles du festival“ in Virile) ===== */
+(function(){
+  "use strict";
+  /* ======== EINSTELLUNGEN (Supabase) ========
+     url:  Project URL · key: publishable key (sb_publishable_…) – niemals den secret/service_role key!
+     room: Klassen-Code wie in PeerReview_Supabase_Setup.sql (zweite Klasse = eigener Code)
+     Zum Ausprobieren ohne Datenbank: Seite mit ?demo am Ende der Adresse öffnen
+     (bleibt auf diesem Gerät, Lehrkraft-Passwort: 1234). */
+  const CFG={
+    url:'https://yahqsbuffgjcgohdadep.supabase.co',
+    key:'sb_publishable_jXRPctBK8DzyjdsSRiPoNw_ATLrwzLs',
+    room:'saeure-base'
+  };
+  /* ========================================== */
+
+  const DEMO=/[?&]demo\b/.test(location.search)||!CFG.url||!CFG.key, ROOM=CFG.room;
+  const box=document.getElementById('review'), $=(s,r=box)=>r.querySelector(s), $$=(s,r=box)=>[...r.querySelectorAll(s)];
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const wrap=st=>({get(k){try{return st().getItem(k)}catch(e){return null}},set(k,v){try{v==null?st().removeItem(k):st().setItem(k,v)}catch(e){}}});
+  const store=wrap(()=>localStorage), ss=wrap(()=>sessionStorage), KEY='sb-review-'+ROOM+(DEMO?'-demo':'')+'-';
+
+  const CRIT=[
+    {ico:'🧪',l:'Fachlich richtig',prize:'Preis für Fachwissen',de:'Die Gleichung, die neuen Teilchen und die Ladungen stimmen.',
+     m:{fehler:'Das Lösungsblatt stimmt. Im Fehler-Modell steckt genau ein Fehler.'}},
+    {ico:'🟡',l:'Protonenübergang',prize:'Preis für den Protonenübergang',de:'Man sieht sofort: Das H⁺ wandert von der Säure zur Base.',
+     m:{pfeil:'Der Pfeil geht deutlich von der Säure zur Base und ist mit H⁺ beschriftet.',stand:'Das Schild „H⁺“ wechselt in den drei Bildern deutlich von der Säure zur Base.',rolle:'Das Schild „H⁺“ wird deutlich von der Säure an die Base übergeben.',fehler:'Auf dem Lösungsblatt sieht man sofort: Das H⁺ wandert von der Säure zur Base.'}},
+    {ico:'💬',l:'Fachsprache',prize:'Preis für die Erklärung',de:'Protonendonator und Protonenakzeptor sind richtig benannt und in eigenen Worten erklärt.',
+     m:{fehler:'Die Gruppe erklärt den Fehler richtig: „Der Fehler ist …, richtig ist …, weil …“'}},
+    {ico:'🎨',l:'Gestaltung und Idee',prize:'Kreativpreis',de:'Das Modell ist übersichtlich, sorgfältig oder überraschend.',
+     m:{video:'Hände und Material sind gut zu sehen, der Ton ist verständlich, höchstens 60 Sekunden.',stand:'Die Standbilder sind klar und ohne Worte verständlich.',rolle:'Das Rollenspiel ist gut verständlich und lebendig gespielt.',fehler:'Das Modell ist übersichtlich. Der Fehler ist knifflig, aber fair.'}}
+  ];
+  const LAB=['','ausbaufähig','gut','sehr gut'];
+  const CHIPS=['Besonders gelungen ist …','Man erkennt gut, dass …','Eure Idee mit … ist klasse.','Mein Tipp: …','Prüft noch einmal …','Noch deutlicher wäre es, wenn …'];
+  const MAXC=200, MAXG=35;
+  const ERR={
+    'pr:closed':'Das Peer-Review ist gerade geschlossen. Anmelden und Bewerten geht im Moment nicht.',
+    'pr:own':'Die eigene Gruppe darfst du nicht bewerten.',
+    'pr:mygroup':'Wähle zuerst deine eigene Gruppe aus.',
+    'pr:pin':'Falsches Passwort.',
+    'pr:hidden':'Das Ergebnis ist noch nicht freigegeben.',
+    'pr:room':'Diese Klasse gibt es in der Datenbank noch nicht. Lehrkraft: PeerReview_Supabase_Setup.sql ausführen.',
+    'pr:full':'Es sind schon '+MAXG+' Gruppen angemeldet.',
+    'pr:name':'Bitte einen Gruppennamen eingeben (höchstens 40 Zeichen).',
+    'pr:scores':'Bitte in allen vier Kriterien Sterne vergeben.',
+    'pr:group':'Diese Gruppe gibt es nicht mehr. Bitte auf „Aktualisieren“ tippen.',
+    'pr:voter':'Geräte-Kennung ungültig. Bitte die Seite neu laden.',
+    'pr:action':'Unbekannte Aktion.'
+  };
+  function errText(e){
+    const m=String(e&&e.message||e), k=(m.match(/pr:[a-z]+/)||[])[0];
+    if(ERR[k])return ERR[k];
+    if(/could not find the function|PGRST202/i.test(m))return 'Das Peer-Review ist in der Datenbank noch nicht eingerichtet. Lehrkraft: PeerReview_Supabase_Setup.sql ausführen.';
+    if(/fetch|network|load failed|http 5/i.test(m))return 'Keine Verbindung zur Datenbank. Prüfe das Internet und tippe auf „Aktualisieren“.';
+    return m;
+  }
+  const fmt=(x,d=1)=>x==null||isNaN(x)?'–':(+x).toFixed(d).replace('.',',');
+  const sum=a=>a.reduce((s,v)=>s+(+v||0),0);
+  let MAX=3; const TOP=()=>CRIT.length*MAX;
+
+  /* Methode und Reaktion stecken zusammen in „mode“, z. B. "comic:0" */
+  function modeOf(s){
+    const p=String(s||'').split(':'), m=M.find(x=>x.id===p[0]), r=R[+p[1]];
+    return {id:m?m.id:'',ico:m?m.ic:'⚗️',l:m?m.nm:'Modell',r:m&&r?r:null};
+  }
+
+  /* --- Kennung dieses Geräts, ohne Namen --- */
+  function rnd(){try{const a=new Uint32Array(4);crypto.getRandomValues(a);return [...a].map(x=>x.toString(36)).join('').slice(0,24).padEnd(12,'0');}catch(e){return (Math.random().toString(36).slice(2)+Date.now().toString(36)).padEnd(12,'0').slice(0,24);}}
+  let VOTER=store.get('sb-review-id');
+  if(!/^d:[A-Za-z0-9_-]{8,64}$/.test(VOTER||'')){VOTER='d:'+rnd(); store.set('sb-review-id',VOTER);}
+
+  /* --- Datenbank: Supabase (online) oder Demo auf diesem Gerät --- */
+  async function rpc(fn,args){
+    const h={'Content-Type':'application/json','apikey':CFG.key};
+    if(/^eyJ/.test(CFG.key))h.Authorization='Bearer '+CFG.key;
+    const r=await fetch(CFG.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(Object.assign({p_room:ROOM},args)),cache:'no-store'});
+    const t=await r.text(); let d=null; try{d=t?JSON.parse(t):null}catch(e){d=t}
+    if(!r.ok)throw new Error((d&&(d.message||d.hint))||('HTTP '+r.status));
+    return d;
+  }
+  const online={
+    state:()=>rpc('pr_state',{}),
+    register:(name,mode,pin)=>rpc('pr_register',{p_name:name,p_mode:mode||'',p_pin:pin||null}),
+    vote:o=>rpc('pr_vote',{p_voter:VOTER,p_voter_group:o.vgroup||null,p_target:o.target,p_scores:o.scores,p_comment:o.comment||'',p_pin:o.pin||null}),
+    mine:pin=>rpc('pr_mine',{p_voter:VOTER,p_pin:pin||null}),
+    results:pin=>rpc('pr_results',{p_pin:pin||null}),
+    admin:(pin,a,arg)=>rpc('pr_admin',{p_pin:pin,p_action:a,p_arg:arg==null?null:String(arg)})
+  };
+  const dload=()=>{let d; try{d=JSON.parse(store.get(KEY+'db')||'null')}catch(e){} return d&&d.groups?d:{title:'Demo',voting_open:true,results_public:false,teacher_weight:2,scale:3,groups:[],votes:[],seq:0};};
+  const dsave=d=>store.set(KEY+'db',JSON.stringify(d));
+  const dfail=c=>{throw new Error(c);};
+  const dpin=p=>{if(!p)return false; if(p!=='1234')dfail('pr:pin'); return true;};
+  const dstate=d=>({title:d.title,voting_open:d.voting_open,results_public:d.results_public,teacher_weight:d.teacher_weight,scale:d.scale,groups:d.groups.map(g=>({id:g.id,name:g.name,mode:g.mode}))});
+  const demo={
+    state:async()=>dstate(dload()),
+    register:async(name,mode,pin)=>{
+      const d=dload(),t=dpin(pin),n=String(name||'').replace(/\s+/g,' ').trim();
+      if(!t&&!d.voting_open)dfail('pr:closed'); if(!n||n.length>40)dfail('pr:name');
+      let g=d.groups.find(x=>x.name.toLowerCase()===n.toLowerCase());
+      if(g){if(mode)g.mode=mode;}else{if(!t&&d.groups.length>=MAXG)dfail('pr:full'); g={id:'g'+rnd(),name:n,mode}; d.groups.push(g);}
+      dsave(d); return g.id;
+    },
+    vote:async o=>{
+      const d=dload(),t=dpin(o.pin),v=t?'#lehrkraft':VOTER;
+      if(!t&&!d.voting_open)dfail('pr:closed'); if(!d.groups.some(g=>g.id===o.target))dfail('pr:group');
+      if(!t){if(!d.groups.some(g=>g.id===o.vgroup))dfail('pr:mygroup'); if(o.vgroup===o.target)dfail('pr:own');}
+      if(o.scores.length!==CRIT.length||o.scores.some(x=>!(x>=1&&x<=d.scale)))dfail('pr:scores');
+      const c=String(o.comment||'').trim().slice(0,MAXC), old=d.votes.find(x=>x.voter===v&&x.target===o.target);
+      d.votes=d.votes.filter(x=>x!==old);
+      d.votes.push({id:old?old.id:++d.seq,voter:v,target:o.target,vg:t?null:o.vgroup,t,scores:o.scores,comment:c,hidden:old&&old.comment===c?old.hidden:false}); dsave(d);
+    },
+    mine:async pin=>{const d=dload(),v=dpin(pin)?'#lehrkraft':VOTER; return d.votes.filter(x=>x.voter===v).map(x=>({target:x.target,scores:x.scores,comment:x.comment}));},
+    results:async pin=>{
+      const d=dload(),t=dpin(pin); if(!t&&!d.results_public)dfail('pr:hidden');
+      return {weight:d.teacher_weight,scale:d.scale,teacher:t,groups:d.groups.map(g=>{const vs=d.votes.filter(x=>x.target===g.id),tv=vs.find(x=>x.t);
+        return {id:g.id,name:g.name,mode:g.mode,students:vs.filter(x=>!x.t).map(x=>x.scores),teacher:tv?tv.scores:null,
+          comments:vs.filter(x=>x.comment&&(t||!x.hidden)).sort((a,b)=>b.t-a.t).map(x=>t?{id:x.id,t:x.t,text:x.comment,hidden:!!x.hidden,from:(d.groups.find(z=>z.id===x.vg)||{}).name||null}:{t:x.t,text:x.comment})};})};
+    },
+    admin:async(pin,a,arg)=>{
+      const d=dload(); if(!dpin(pin))dfail('pr:pin');
+      if(a==='open')d.voting_open=arg==='1'; else if(a==='publish')d.results_public=arg==='1'; else if(a==='weight')d.teacher_weight=Math.max(0,Math.min(100,+arg||0));
+      else if(a==='delete_group'){d.groups=d.groups.filter(g=>g.id!==arg); d.votes=d.votes.filter(x=>x.target!==arg); d.votes.forEach(x=>{if(x.vg===arg)x.vg=null;});}
+      else if(a==='hide_comment'){const v=d.votes.find(x=>String(x.id)===String(arg)); if(v)v.hidden=!v.hidden;}
+      else if(a==='reset_votes')d.votes=[]; else if(a==='reset_all'){d.votes=[];d.groups=[];d.voting_open=true;d.results_public=false;} else if(a!=='check')dfail('pr:action');
+      dsave(d); return dstate(d);
+    }
+  };
+  const api=DEMO?demo:online;
+
+  /* --- Auswertung: Durchschnitt, Streichwerte, Lehrkraft zählt ×Gewicht --- */
+  function score(g,w){
+    const st=(g.students||[]).map(a=>a.map(Number)).sort((a,b)=>sum(a)-sum(b));
+    const used=st.length>=5?st.slice(1,-1):st, n=used.length, T=g.teacher?g.teacher.map(Number):null, tw=T?w:0;
+    const per=CRIT.map((c,i)=>(n+tw)>0?(sum(used.map(v=>v[i]))+(T?w*T[i]:0))/(n+tw):null);
+    return {g,per,total:per[0]==null?null:sum(per),n,nAll:st.length,sAvg:n?sum(used.map(sum))/n:null,tTot:T?sum(T):null};
+  }
+  function rank(data){
+    const w=+data.weight||0; if(data.scale)MAX=+data.scale;
+    const val=x=>x==null?-1:Math.round(x*1e6)/1e6;
+    const L=data.groups.map(g=>score(g,w)).sort((a,b)=>val(b.total)-val(a.total)||val(b.tTot)-val(a.tTot)||b.n-a.n);
+    let pl=0; L.forEach((r,i)=>{const p=L[i-1]; if(!p||val(p.total)!==val(r.total)||val(p.tTot)!==val(r.tTot))pl=i+1; r.place=r.total==null?null:pl;});
+    // Sonderpreise: beste Gruppe je Kriterium. Ab 3 bewerteten Gruppen ist Platz 1 ausgenommen, damit mehr Gruppen gewinnen.
+    const scored=L.filter(r=>r.total!=null), pool=scored.filter(r=>scored.length<3||r.place!==1);
+    const prizes=pool.length?CRIT.map((c,i)=>{const best=Math.max(...pool.map(r=>val(r.per[i]))); return {c,who:pool.filter(r=>val(r.per[i])===best).map(r=>r.g.name)};}):[];
+    return {L,prizes,any:scored.length>0};
+  }
+
+  /* --- Zustand --- */
+  let S=null, PIN=ss.get(KEY+'pin'), myGroup=store.get(KEY+'mygroup')||'', RES=null, sig='', busy=null, timer=null, openId='', started=false;
+  const drafts={}, saved={};
+  const isT=()=>!!PIN, groupById=id=>S&&S.groups.find(g=>g.id===id);
+
+  $('#prCrit').innerHTML=CRIT.map(c=>`<div><b>${c.ico} ${esc(c.l)}</b><small>${esc(c.de)}</small></div>`).join('');
+  $('#prMeth').innerHTML='<option value="">– wählen –</option>'+M.map(m=>`<option value="${m.id}">${m.ic} ${esc(m.nm)}</option>`).join('');
+  $('#prReac').innerHTML='<option value="">– wählen –</option>'+R.map((r,i)=>`<option value="${i}">${esc(r.nm)}</option>`).join('');
+
+  function renderHow(){
+    const w=fmt(S?+S.teacher_weight:2,0);
+    $('#prHow').innerHTML=[
+      `Pro Kriterium gibt es 1 bis ${MAX} Sterne: ★ ${LAB[1]}, ★★ ${LAB[2]}, ★★★ ${LAB[3]}. Das sind höchstens ${TOP()} Sterne pro Modell.`,
+      `Für jede Gruppe zählt der Durchschnitt aller Bewertungen. Die Bewertung der Lehrkraft zählt ${w}-fach.`,
+      'Ab 5 Schülerbewertungen fallen die höchste und die niedrigste weg. So zählen Ausreißer nicht.',
+      'Solange das Peer-Review offen ist, kannst du deine Bewertungen noch ändern.',
+      'Bei Gleichstand gewinnt die Gruppe mit mehr Sternen von der Lehrkraft.',
+      'In jedem Kriterium gibt es einen Sonderpreis. Ab drei bewerteten Gruppen ist Platz 1 davon ausgenommen, damit mehr Gruppen gewinnen.',
+      'Das Feedback sieht die Lehrkraft sofort und mit dem Namen deiner Gruppe. Die Klasse sieht es erst mit dem Ergebnis und ohne Absender.'
+    ].map(t=>`<li>${esc(t)}</li>`).join('');
+    $('#prW').textContent='×'+w;
+  }
+  function status(err){
+    const el=$('#prStatus'); el.classList.toggle('demo',DEMO);
+    let h;
+    if(err)h=`<span><i class="pr-dot off"></i><b>${esc(err)}</b></span>`;
+    else if(!S)h='<span><i class="pr-dot"></i>Verbinde …</span>';
+    else h=`<span><i class="pr-dot ${DEMO?'demo':'on'}"></i>${DEMO?'<b>Demo-Modus:</b> Alles bleibt auf diesem Gerät (Lehrkraft-Passwort: 1234)':'Verbunden · '+esc(S.title||ROOM)}</span><span>Bewertung: <b>${S.voting_open?'offen':'geschlossen'}</b></span><span>Ergebnis: <b>${S.results_public?'freigegeben':'noch geheim'}</b></span>`;
+    h+='<button type="button" class="l" data-pr="reload">⟳ Aktualisieren</button>';
+    if(el.dataset.h!==h){el.dataset.h=h; el.innerHTML=h;}
+  }
+
+  /* 1 · Anmelden */
+  function regMsg(t,c){const m=$('#prRegMsg'); m.textContent=t||''; m.className='pr-msg'+(c?' '+c:'');}
+  $('#prReg').addEventListener('click',async()=>{
+    const n=$('#prName').value.replace(/\s+/g,' ').trim(), m=$('#prMeth').value, r=$('#prReac').value;
+    if(!n){regMsg('Bitte zuerst den Gruppennamen eintragen.','err');$('#prName').focus();return;}
+    if(!m||r===''){regMsg('Bitte wählt eure Methode und eure Reaktion.','err');return;}
+    const b=$('#prReg'); b.disabled=true; regMsg('Wird angemeldet …');
+    try{
+      await refresh(false); // Namensliste frisch holen, damit niemand eine fremde Gruppe überschreibt
+      const old=S&&S.groups.find(g=>g.name.toLowerCase()===n.toLowerCase());
+      if(old&&old.id!==myGroup&&!isT()&&!confirm(`Die Gruppe „${old.name}“ ist schon angemeldet. Seid ihr das? Dann werden Methode und Reaktion geändert.\n\nWenn nicht: Abbrechen und einen anderen Namen wählen.`))regMsg('Bitte wählt einen anderen Namen.','err');
+      else{
+        const id=await api.register(n,m+':'+r,PIN);
+        if(!isT()){myGroup=id; store.set(KEY+'mygroup',id);}
+        regMsg(`✓ „${n}“ ist angemeldet.${isT()?'':' Eure Gruppe ist bei 2 schon ausgewählt.'}`,'ok');
+        await refresh(true);
+      }
+    }catch(e){regMsg(errText(e),'err');}
+    b.disabled=false;
+  });
+  function renderNames(){
+    $('#prNames').innerHTML=S.groups.length?'<b>Angemeldet:</b>'+S.groups.map(g=>`<span class="tag">${modeOf(g.mode).ico} ${esc(g.name)}</span>`).join(''):'Noch keine Gruppe angemeldet.';
+  }
+
+  /* 2 · Bewerten */
+  const targets=()=>S.groups.filter(g=>isT()||g.id!==myGroup);
+  const ready=()=>isT()||!!myGroup;
+  function renderMine(){
+    const sel=$('#prMine');
+    if(myGroup&&!groupById(myGroup)){myGroup=''; store.set(KEY+'mygroup',null);}
+    sel.innerHTML='<option value="">– wählen –</option>'+S.groups.map(g=>`<option value="${esc(g.id)}"${g.id===myGroup?' selected':''}>${esc(g.name)}</option>`).join('');
+    $('#prMineL').hidden=sel.hidden=isT(); $('#prTNote').hidden=!isT();
+  }
+  $('#prMine').addEventListener('change',e=>{myGroup=e.target.value; store.set(KEY+'mygroup',myGroup||null); openId=''; renderCard(); if(RES)renderResults();});
+  const draft=g=>drafts[g.id]||(drafts[g.id]=saved[g.id]?{scores:saved[g.id].scores.slice(),comment:saved[g.id].comment||''}:{scores:CRIT.map(()=>0),comment:''});
+  function cardState(id){
+    const d=drafts[id], s=saved[id];
+    if(s&&d&&s.scores.join()===d.scores.join()&&(s.comment||'')===(d.comment||'').trim())return 'saved';
+    return d&&(s||d.comment||d.scores.some(x=>x))?'dirty':'todo';
+  }
+  const stLabel={saved:'✓ Gespeichert',dirty:'Bewertung speichern',todo:'Bewertung speichern'};
+  function ctrlHTML(r){
+    return r?`<details class="pr-ctrl"><summary>🔎 So prüfst du die Chemie</summary><div class="hint"><p><b>${r.eq}</b></p><p>${r.A} gibt H⁺ ab: Säure, Protonendonator. ${r.B} nimmt H⁺ auf: Base, Protonenakzeptor.</p><p>Neue Teilchen: ${r.Ad} (Ladung ${r.cAd}) und ${r.Bp} (Ladung ${r.cBp}).</p></div></details>`:'';
+  }
+  function cardHTML(g){
+    const d=draft(g), lock=!isT()&&!S.voting_open, st=cardState(g.id), full=d.scores.every(x=>x), m=modeOf(g.mode), dis=lock?' disabled':'';
+    return `<article class="pr-card${st==='saved'?' saved':''}" data-g="${esc(g.id)}">
+      <header><span class="ic" aria-hidden="true">${m.ico}</span><div><b>${esc(g.name)}</b>${esc(m.l)}${m.r?' · '+esc(m.r.nm):''}</div><span class="pr-sum">${full?sum(d.scores):'–'} / ${TOP()} ★</span></header>
+      <div class="pr-in">${ctrlHTML(m.r)}
+      ${CRIT.map((c,i)=>`<div class="pr-row"><div><b>${c.ico} ${esc(c.l)}</b><small>${esc(c.m[m.id]||c.de)}</small></div>
+        <div class="pr-pts" role="group" aria-label="${esc(c.l)}">${Array.from({length:MAX},(_,k)=>k+1).map(v=>`<button type="button" class="${d.scores[i]>=v?'on':''}" aria-pressed="${d.scores[i]===v}" data-i="${i}" data-v="${v}" aria-label="${v} ${v>1?'Sterne':'Stern'}: ${esc(LAB[v]||'')}"${dis}>★</button>`).join('')}</div>
+        <span class="pr-word">${esc(LAB[d.scores[i]]||'')}</span></div>`).join('')}
+      <div class="pr-foot"><label>Mein Feedback: ein Lob und ein Tipp <small>Nach der Freigabe sieht es die Klasse ohne Absender. Die Lehrkraft sieht, aus welcher Gruppe es kommt.</small><textarea rows="3" maxlength="${MAXC}" data-com placeholder="Besonders gelungen ist … Mein Tipp: …"${dis}>${esc(d.comment)}</textarea></label>
+        ${lock?'':`<div class="pr-cc" role="group" aria-label="Satzanfänge einfügen">${CHIPS.map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
+        <div class="row"><button type="button" class="g" data-save${dis}>${stLabel[st]}</button><span class="pr-st${st==='dirty'?' todo':''}" data-st aria-live="polite">${lock?'Das Peer-Review ist geschlossen.':st==='dirty'?'noch nicht gespeichert':''}</span></div></div></div>
+    </article>`;
+  }
+  function renderPick(){
+    const T=ready()?targets():[];
+    $('#prPick').innerHTML=T.length?'<p>Vor welchem Modell stehst du? Tippe die Gruppe an:</p>'+T.map(g=>`<button type="button" data-open="${esc(g.id)}" aria-pressed="${g.id===openId}" class="${saved[g.id]?'done':''}">${modeOf(g.mode).ico} ${esc(g.name)}${saved[g.id]?` <small>✓ ${sum(saved[g.id].scores)} ★</small>`:''}</button>`).join(''):'';
+    const n=T.filter(g=>saved[g.id]).length;
+    $('#prProg').textContent=T.length?`${n} von ${T.length} Modellen bewertet${n===T.length?' ✓':''}`:'';
+  }
+  function renderCard(){
+    const c=$('#prCard');
+    if(!ready())c.innerHTML=`<p>${S.groups.length?'Wähle zuerst deine eigene Gruppe. Ist sie nicht dabei? Dann meldet sie bei 1 an.':'Noch keine Gruppe angemeldet. Meldet euer Modell bei 1 an.'}</p>`;
+    else{
+      const T=targets(); if(!T.some(g=>g.id===openId))openId='';
+      const g=groupById(openId);
+      c.innerHTML=g?cardHTML(g):T.length?'':`<p>Noch keine ${isT()?'':'andere '}Gruppe angemeldet.</p>`;
+    }
+    renderPick();
+  }
+  function updateCard(card){
+    const id=card.dataset.g, d=drafts[id], st=cardState(id);
+    $$('.pr-row',card).forEach((row,i)=>{$$('.pr-pts button',row).forEach(b=>{const v=+b.dataset.v; b.classList.toggle('on',d.scores[i]>=v); b.setAttribute('aria-pressed',String(d.scores[i]===v));}); $('.pr-word',row).textContent=LAB[d.scores[i]]||'';});
+    $('.pr-sum',card).textContent=(d.scores.every(x=>x)?sum(d.scores):'–')+` / ${TOP()} ★`;
+    card.classList.toggle('saved',st==='saved');
+    $('[data-save]',card).textContent=stLabel[st];
+    const s=$('[data-st]',card); s.className='pr-st'+(st==='dirty'?' todo':''); s.textContent=st==='dirty'?'noch nicht gespeichert':'';
+  }
+  $('#prPick').addEventListener('click',e=>{const b=e.target.closest('[data-open]'); if(!b)return; openId=b.dataset.open; renderCard(); const c=$('#prCard .pr-card'); if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+  $('#prCard').addEventListener('input',e=>{if(!e.target.matches('[data-com]'))return; const card=e.target.closest('.pr-card'); drafts[card.dataset.g].comment=e.target.value; updateCard(card);});
+  $('#prCard').addEventListener('click',async e=>{
+    const card=e.target.closest('.pr-card'); if(!card)return;
+    const id=card.dataset.g, d=drafts[id];
+    const pt=e.target.closest('.pr-pts button'); if(pt){d.scores[+pt.dataset.i]=+pt.dataset.v; updateCard(card); return;}
+    const ch=e.target.closest('[data-chip]');
+    if(ch){
+      const inp=$('[data-com]',card), cur=inp.value.replace(/\s+$/,''), at=cur?cur.length+1:0;
+      inp.value=((cur?cur+' ':'')+ch.dataset.chip).slice(0,MAXC); d.comment=inp.value; updateCard(card); inp.focus();
+      const k=inp.value.indexOf('…',at); if(k>=0)inp.setSelectionRange(k,k+1); return;
+    }
+    const sv=e.target.closest('[data-save]'); if(!sv)return;
+    const say=(t,c)=>{const s=$('[data-st]',card); s.className='pr-st '+c; s.textContent=t;};
+    if(d.scores.some(x=>!x)){say('Bitte in allen vier Kriterien Sterne vergeben.','err'); return;}
+    const sent={scores:d.scores.slice(),comment:d.comment.trim()};
+    sv.disabled=true; sv.textContent='Speichert …';
+    try{
+      await api.vote({vgroup:isT()?null:myGroup,target:id,scores:sent.scores,comment:sent.comment,pin:PIN});
+      saved[id]=sent; cacheMine(); sv.disabled=false; updateCard(card); renderPick();
+      if(cardState(id)==='saved')say(targets().some(g=>!saved[g.id])?'Danke! Tippe oben auf die nächste Gruppe.':'Danke! Du hast alle Modelle bewertet.','ok');
+      if(isT())loadResults();
+    }catch(err){sv.disabled=false; updateCard(card); say(errText(err),'err');}
+  });
+  const mineKey=()=>KEY+'mine'+(isT()?'-t':'');
+  function cacheMine(){store.set(mineKey(),JSON.stringify(saved));}
+  const clearObj=o=>Object.keys(o).forEach(k=>delete o[k]);
+  async function loadMine(){
+    clearObj(saved); clearObj(drafts);
+    try{Object.assign(saved,JSON.parse(store.get(mineKey())||'{}')||{});}catch(e){}
+    try{const L=await api.mine(PIN)||[]; clearObj(saved); L.forEach(v=>{saved[v.target]={scores:v.scores.map(Number),comment:v.comment||''};}); cacheMine();}catch(e){}
+  }
+
+  /* 3 · Ergebnis */
+  function podiumHTML(R){
+    return `<div class="pr-pod">${[2,1,3].map(p=>{const rs=R.L.filter(r=>r.place===p); return rs.length?`<div class="r${p}"><span class="m">${['','🥇','🥈','🥉'][p]}</span><b>${rs.map(r=>esc(r.g.name)).join(' & ')}</b><span>${fmt(rs[0].total)} ★</span><i></i></div>`:'<div></div>';}).join('')}</div>`;
+  }
+  function tableHTML(R,teacher){
+    return `<div class="pr-tw" tabindex="0" role="region" aria-label="Tabelle mit allen Gruppen"><table><thead><tr><th>Platz</th><th class="n">Gruppe</th>${CRIT.map(c=>`<th title="${esc(c.l)}" aria-label="${esc(c.l)}">${c.ico}</th>`).join('')}<th>Gesamt<br>von ${TOP()}</th><th>Klasse Ø</th><th>Lehrkraft</th>${teacher?'<th></th>':''}</tr></thead><tbody>${
+      R.L.map(r=>`<tr${r.place===1?' class="win"':''}><td>${r.place?r.place+'.':'–'}</td><td class="n">${modeOf(r.g.mode).ico} ${esc(r.g.name)}</td>${r.per.map(x=>`<td>${fmt(x)}</td>`).join('')}<td><b>${fmt(r.total)}</b></td><td>${fmt(r.sAvg)} <small>(${r.n}${r.nAll!==r.n?' von '+r.nAll:''})</small></td><td>${r.tTot==null?'–':r.tTot}</td>${teacher?`<td><button class="x" type="button" data-del="${esc(r.g.id)}" aria-label="Gruppe ${esc(r.g.name)} löschen">✕</button></td>`:''}</tr>`).join('')
+    }</tbody></table></div>`;
+  }
+  const prizesHTML=R=>`<div class="pr-prz">${R.prizes.map(p=>`<div><b>${p.c.ico} ${esc(p.c.prize)}</b>${p.who.map(esc).join(' & ')}</div>`).join('')}</div>`;
+  function feedbackHTML(){
+    const G=RES.groups.map(g=>({g,c:(g.comments||[]).filter(c=>!c.hidden),me:g.id===myGroup&&!isT()})).filter(x=>x.c.length); if(!G.length)return '';
+    G.sort((a,b)=>b.me-a.me);
+    return `<h3>💬 Euer Feedback</h3><div class="pr-fb">${G.map(x=>`<div class="${x.me?'me':''}"><b>${x.me?'Für euch: ':''}${esc(x.g.name)}</b>${x.c.map(c=>`<p>${c.t?'👩‍🏫 ':''}${esc(c.text)}</p>`).join('')}</div>`).join('')}</div>`;
+  }
+  function renderResults(){
+    const el=$('#prRes');
+    if(!RES){el.innerHTML='<p>🤫 Noch geheim. Wenn alle bewertet haben, gibt die Lehrkraft das Ergebnis frei. Dann siehst du hier das Siegertreppchen, die Sonderpreise und das Feedback für eure Gruppe.</p>';return;}
+    const R=rank(RES);
+    if(!R.any){el.innerHTML='<p>Es gibt noch keine Bewertungen.</p>';return;}
+    el.innerHTML=(isT()&&!S.results_public?'<p class="hint">👩‍🏫 Nur du siehst dieses Ergebnis. Für die Klasse ist es noch geheim.</p>':'')+podiumHTML(R)+tableHTML(R,false)+`<p><small>${CRIT.map(c=>c.ico+' '+esc(c.l)).join(' · ')}. In Klammern steht die Zahl der gewerteten Schülerbewertungen.</small></p>`+prizesHTML(R)+feedbackHTML();
+  }
+  async function loadResults(){
+    if(!S)return;
+    if(!isT()&&!S.results_public){RES=null; renderResults(); return;}
+    try{RES=await api.results(PIN); renderResults(); if(isT())renderTeacher();}
+    catch(e){if(/pr:hidden/.test(e.message)){RES=null;renderResults();} else if(/pr:pin/.test(e.message))logout('Das Passwort stimmt nicht mehr. Bitte neu anmelden.'); else status(errText(e));}
+  }
+
+  /* Bereich für die Lehrkraft */
+  function renderTeacher(msg){
+    const el=$('#prT');
+    if(!isT()){
+      el.innerHTML=`<p>Mit dem Lehrkraft-Passwort kannst du die Bewertung öffnen und schließen, Feedback prüfen, das Ergebnis freigeben, selbst Sterne vergeben und die Preisverleihung zeigen.${DEMO?' <b>Demo-Passwort: 1234</b>':''}</p>
+        <div class="row"><input type="password" id="prPin" autocomplete="current-password" placeholder="Passwort" aria-label="Lehrkraft-Passwort"><button class="p" type="button" data-pr="login">Anmelden</button><span class="pr-st err" id="prPinMsg" aria-live="polite">${esc(msg||'')}</span></div>`;
+      return;
+    }
+    if(!S){el.innerHTML='';return;}
+    const R=RES?rank(RES):null, coms=RES?RES.groups.filter(g=>g.comments&&g.comments.length):[];
+    el.innerHTML=`<p class="ok">✓ Als Lehrkraft angemeldet. Deine Sterne bei 2 zählen ×${fmt(+S.teacher_weight,0)}.</p>
+      <div class="row">
+        <button class="${S.voting_open?'l':'g'}" type="button" data-adm="open" data-v="${S.voting_open?'0':'1'}">${S.voting_open?'Bewertung schließen':'Bewertung öffnen'}</button>
+        <button class="${S.results_public?'l':'g'}" type="button" data-adm="publish" data-v="${S.results_public?'0':'1'}">${S.results_public?'Ergebnis verbergen':'Ergebnis freigeben'}</button>
+        <button class="p" type="button" data-pr="show"${R&&R.any?'':' disabled'}>🏆 Preisverleihung zeigen</button>
+      </div>
+      <p class="pr-msg err" id="prTMsg" aria-live="polite">${esc(msg||'')}</p>
+      <h3>Aktueller Stand</h3>
+      ${R&&R.L.length?tableHTML(R,true):'<p>Noch keine Gruppen.</p>'}
+      <h3>Feedback prüfen</h3>
+      ${coms.length?`<p>Ausgeblendetes Feedback sieht die Klasse nicht.</p><div class="pr-fb">${coms.map(g=>`<div><b>An ${esc(g.name)}</b>${g.comments.map(c=>`<p class="${c.hidden?'off':''}"><span>${c.t?'👩‍🏫 ':''}${esc(c.text)}</span>${!c.t&&c.from?` <small>von ${esc(c.from)}</small>`:''}<button class="l" type="button" data-hide="${esc(c.id)}">${c.hidden?'Einblenden':'Ausblenden'}</button></p>`).join('')}</div>`).join('')}</div>`:'<p>Noch kein Feedback.</p>'}
+      <h3>Verwalten</h3>
+      <p>Eine Gruppe nachträglich anmelden: Das geht oben bei 1, auch wenn die Bewertung geschlossen ist.</p>
+      <div class="row">
+        <label>Lehrkraft zählt <select id="prWeight">${[...new Set([1,2,3,5,10,+S.teacher_weight])].sort((a,b)=>a-b).map(x=>`<option value="${x}"${+S.teacher_weight===x?' selected':''}>×${x}</option>`).join('')}</select></label>
+        <button class="l" type="button" data-pr="csv"${R&&R.L.length?'':' disabled'}>⬇ Tabelle (CSV)</button>
+        <button class="l" type="button" data-adm="reset_votes" data-confirm="Wirklich ALLE Sterne und alles Feedback löschen? Die Gruppen bleiben angemeldet.">Alle Bewertungen löschen</button>
+        <button class="l" type="button" data-adm="reset_all" data-confirm="Wirklich ALLES löschen (Gruppen, Sterne, Feedback) und neu beginnen?">Alles zurücksetzen</button>
+        <button class="l" type="button" data-pr="logout">Abmelden</button>
+      </div>`;
+  }
+  async function setPin(p){PIN=p; ss.set(KEY+'pin',p); openId=''; RES=null; await loadMine(); await refresh(true);}
+  async function logout(msg){await setPin(null); renderTeacher(msg);}
+  async function login(){
+    const p=$('#prPin').value; if(!p)return; $('#prPinMsg').textContent='Prüfe …';
+    try{await api.admin(p,'check'); await setPin(p);}catch(err){const m=$('#prPinMsg'); if(m)m.textContent=errText(err);}
+  }
+  async function admin(a,arg){
+    try{S=await api.admin(PIN,a,arg); if(/reset|delete/.test(a))await loadMine(); await refresh(true);}
+    catch(err){$('#prTMsg').textContent=errText(err);}
+  }
+  $('#prT').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='prPin'){e.preventDefault();login();}});
+  $('#prT').addEventListener('change',e=>{if(e.target.id==='prWeight')admin('weight',e.target.value);});
+  $('#prT').addEventListener('click',e=>{
+    const t=e.target.closest('button'); if(!t)return; const d=t.dataset;
+    if(d.hide)admin('hide_comment',d.hide);
+    else if(d.del){const g=groupById(d.del); if(g&&confirm(`Gruppe „${g.name}“ mit allen Sternen und allem Feedback löschen?`))admin('delete_group',g.id);}
+    else if(d.adm){if(!d.confirm||confirm(d.confirm))admin(d.adm,d.v);}
+  });
+  function csv(){
+    if(!RES)return; const R=rank(RES), n=x=>x==null?'':String(Math.round(x*100)/100).replace('.',',');
+    // führende = + - @ entschärfen, damit Excel Gruppennamen und Feedback nicht als Formel liest
+    const q=s=>'"'+String(s).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+    const rows=[['Platz','Gruppe','Methode','Reaktion',...CRIT.map(c=>c.l),`Gesamt (von ${TOP()})`,'Klasse Ø','Schülerbewertungen gewertet','Schülerbewertungen gesamt',`Lehrkraft (von ${TOP()})`,'Feedback']];
+    R.L.forEach(r=>{const m=modeOf(r.g.mode); rows.push([r.place||'',r.g.name,m.l,m.r?m.r.nm:'',...r.per.map(n),n(r.total),n(r.sAvg),r.n,r.nAll,r.tTot==null?'':r.tTot,(r.g.comments||[]).filter(c=>!c.hidden).map(c=>c.text).join(' | ')]);});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    a.download='PeerReview_'+ROOM+'.csv'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+  }
+
+  /* Preisverleihung (Vollbild, für Beamer/Whiteboard) */
+  const show=$('#prShow'); let step=0, SR=null;
+  function confetti(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const C=['#ffd54f','#e57373','#ffffff','#8fc1f5','#81c995'];
+    for(let i=0;i<90;i++){const s=document.createElement('i'); s.className='pr-conf'; s.style.cssText=`left:${Math.random()*100}%;background:${C[i%C.length]};animation-duration:${2.4+Math.random()*2.4}s;animation-delay:${Math.random()*.9}s`; show.appendChild(s); setTimeout(()=>s.remove(),6000);}
+  }
+  function drawShow(){
+    const R=SR, at=p=>R.L.filter(r=>r.place===p), places=[3,2,1].filter(p=>at(p).length), last=places.length+1;
+    let h;
+    if(step===0)h=`<p class="k">Säure-Base-Modelle</p><h2>Die Preisverleihung</h2><p class="pts">${R.L.length} Modelle · ${sum(R.L.map(r=>r.nAll))} Bewertungen aus der Klasse</p>`;
+    else if(step<=places.length){const p=places[step-1], rs=at(p); h=`<p class="k">Platz ${p}</p><div class="medal pop">${['','🏆','🥈','🥉'][p]}</div><div class="who pop">${rs.map(r=>esc(r.g.name)).join(' & ')}</div><p class="pts">${rs.length===1?esc(modeOf(rs[0].g.mode).l)+' · ':''}${fmt(rs[0].total)} von ${TOP()} ★</p>`;}
+    else if(step===last)h='<p class="k">Das Siegertreppchen</p>'+podiumHTML(R);
+    else h='<p class="k">Die Sonderpreise</p>'+prizesHTML(R)+'<p class="pts">Applaus für alle Gruppen! 👏</p>';
+    show.innerHTML=`<div class="stage">${h}</div><div class="ctl">${step>last?'':'<button class="g" type="button" data-next>Weiter ▶</button>'}<button class="l" type="button" data-close>Schließen ✕</button></div>`;
+    if(step===places.length||step===last)confetti();
+    ($('[data-next]',show)||$('[data-close]',show)).focus();
+  }
+  async function openShow(){
+    await loadResults(); if(!RES)return;
+    SR=rank(RES); step=0; show.hidden=false; document.body.style.overflow='hidden'; drawShow();
+    try{if(show.requestFullscreen&&!document.fullscreenElement)await show.requestFullscreen();}catch(e){}
+  }
+  function closeShow(){show.hidden=true; show.innerHTML=''; document.body.style.overflow=''; if(document.fullscreenElement)document.exitFullscreen().catch(()=>{}); const b=$('[data-pr=show]'); if(b)b.focus();}
+  show.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeShow(); else if(e.target.closest('[data-next]')){step++;drawShow();}});
+  document.addEventListener('keydown',e=>{
+    if(show.hidden)return;
+    if(e.key==='Escape')closeShow();
+    else if(e.key==='ArrowRight'&&$('[data-next]',show)){e.preventDefault();step++;drawShow();}
+  });
+
+  /* --- Laden & Aktualisieren --- */
+  async function load(force){
+    try{
+      const st=await api.state(); if(!st)throw new Error('pr:room');
+      S=st; if(S.scale)MAX=+S.scale; status(); renderHow(); renderNames();
+      const s2=JSON.stringify([S.groups,S.voting_open,isT(),myGroup]);
+      if(force||s2!==sig){sig=s2; renderMine(); renderCard();}
+      await loadResults();
+      if(!isT()&&!$('#prPin'))renderTeacher();
+    }catch(e){status(errText(e));}
+  }
+  async function refresh(force){
+    if(busy){await busy; if(!force)return;}
+    const p=load(force); busy=p; await p; if(busy===p)busy=null;
+  }
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('[data-pr]'); if(!b)return;
+    ({reload:()=>refresh(true),login,logout:()=>logout(),show:openShow,csv})[b.dataset.pr]();
+  });
+  const typing=()=>{const a=document.activeElement; return !!(a&&box.contains(a)&&a.matches('input,select,textarea'));};
+  function tick(){clearTimeout(timer); timer=setTimeout(async()=>{if(document.visibilityState==='visible'&&!box.hidden&&show.hidden&&!typing())await refresh(false); tick();},15000);}
+
+  status(); renderHow(); renderTeacher(); renderResults();
+  /* wird vom Choice Board aufgerufen, sobald die Ansicht geöffnet wird (vorher kein Datenverkehr) */
+  window.openReview=function(m,r){
+    if(m&&!myGroup){$('#prMeth').value=m; $('#prReac').value=String(r);}
+    if(started)return refresh(false);
+    started=true; return loadMine().then(()=>refresh(true)).then(tick);
+  };
+})();
 </script>
 
 </body></html>
